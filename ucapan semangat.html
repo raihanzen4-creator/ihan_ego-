@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu yang Sedang stres 😇</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffd1dc, #ffb6c1, #ff69b4);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-attachment: fixed;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.3);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 105, 180, 0.2);
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header {
+            margin-bottom: 30px;
+        }
+        
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff69b4;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            font-weight: 300;
+        }
+        
+        .message-card {
+            background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+            border-left: 4px solid #ff69b4;
+            animation: slideIn 0.8s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .message-text {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .emoji {
+            font-size: 2rem;
+            margin: 0 5px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .reasons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .reason-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .reason-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.4);
+        }
+        
+        .reason-number {
+            font-size: 2rem;
+            color: #ff69b4;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .reason-text {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        .hearts {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 25px 0;
+        }
+        
+        .heart {
+            color: #ff69b4;
+            font-size: 1.5rem;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .heart:nth-child(2) { animation-delay: 0.2s; }
+        .heart:nth-child(3) { animation-delay: 0.4s; }
+        .heart:nth-child(4) { animation-delay: 0.6s; }
+        .heart:nth-child(5) { animation-delay: 0.8s; }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px dashed #ff69b4;
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #ff69b4;
+            margin-bottom: 10px;
+        }
+        
+        .closing {
+            font-size: 1rem;
+            color: #777;
+            font-style: italic;
+        }
+        
+        .floating {
+            position: absolute;
+            animation: float 3s ease-in-out infinite;
+            opacity: 0.7;
+            z-index: -1;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+            
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .message-text {
+                font-size: 1.1rem;
+            }
+            
+            .reasons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts in background -->
+    <div class="floating" style="top: 10%; left: 5%; font-size: 2rem;">🏅</div>
+    <div class="floating" style="top: 20%; right: 10%; font-size: 1.5rem;">💕</div>
+    <div class="floating" style="bottom: 15%; left: 15%; font-size: 1.8rem;">🤩</div>
+    <div class="floating" style="bottom: 25%; right: 20%; font-size: 1.3rem;">😇</div>
+    <div class="floating" style="top: 30%; left: 25%; font-size: 1.6rem;">👿</div>
+    
+    <div class="container">
+        <div class="header">
+            <h1 class="title">Untuk Kamu yang Pemalas! 🙄</h1>
+            <p class="subtitle">Sebuah pesan semangat untuk hari yang luar biasa</p>
+        </div>
+        
+        <div class="message-card">
+            <p class="message-text">
+                Hari ini mungkin terasa berat, tapi ingatlah bahwa kamu adalah orang yang <strong>luar biasa</strong>! 
+                Setiap tantangan yang kamu hadapi hari ini adalah tangga menuju versi terbaik dirimu. 
+                Aku percaya kamu bisa melewatinya dengan <strong>senyum</strong> dan <strong>keberanian</strong>! 💪
+            </p>
+            <div class="emoji">✨🌟💫</div>
+        </div>
+        
+        <div class="hearts">
+            <span class="heart">🙄</span>
+            <span class="heart">👿</span>
+            <span class="heart">😇</span>
+            <span class="heart">🤩</span>
+            <span class="heart">🏅</span>
+        </div>
+        
+        <h3 style="color: #ff69b4; margin: 20px 0;">5 Alasan Mengapa Kamu Hebat Hari Ini:</h3>
+        
+        <div class="reasons">
+            <div class="reason-card">
+                <div class="reason-number">1️⃣</div>
+                <div class="reason-text">Kamu punya <strong>senyum</strong> yang bisa mencerahkan hari siapa pun!</div>
+            </div>
+            <div class="reason-card">
+                <div class="reason-number">2️⃣</div>
+                <div class="reason-text">Setiap langkah kecil yang kamu ambil hari ini membawamu lebih dekat ke mimpi-mimpimu! 🌈</div>
+            </div>
+            <div class="reason-card">
+                <div class="reason-number">3️⃣</div>
+                <div class="reason-text">Kamu <strong>kuat</strong> melebihi yang kamu kira, dan banyak orang bangga padamu! 💖</div>
+            </div>
+            <div class="reason-card">
+                <div class="reason-number">4️⃣</div>
+                <div class="reason-text">Hari ini adalah hari baru dengan <strong>peluang</strong> baru untuk bersinar! ✨</div>
+            </div>
+            <div class="reason-card">
+                <div class="reason-number">5️⃣</div>
+                <div class="reason-text">Kamu <strong>tidak sendiri</strong> - banyak orang yang selalu mendukungmu dari jauh! 🤗</div>
+            </div>
+        </div>
+        
+        <div class="message-card">
+            <p class="message-text">
+                Ingatlah bahwa setiap hari adalah <strong>kesempatan baru</strong> untuk menjadi versi terbaik dari dirimu. 
+                Jangan pernah meragukan kemampuanmu, karena kamu sudah membuktikan berkali-kali betapa <strong>luar biasanya</strong> kamu! 
+                 🤩🤩
+            </p>
+            <div class="emoji">🏅🏅🏅</div>
+        </div>
+        
+        <div class="footer">
+            <div class="signature">semangat sebelum dirimu menjadi gila</div>
+            <div class="closing">kata kata senin pagi👍👍</div>
+        </div>
+    </div>
+</body>
+</html>
+
